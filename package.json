@@ -1,0 +1,36 @@
+{
+  "name": "real8-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real8 vertical end-to-end suite (TypeScript + official Playwright): the operator console and the product app journeys over the browser and the BFF proxy.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "SENTIN8_E2E_RUN_ID=$(date +%s) node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1",
+    "test:operator": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/real8_operator.spec.ts",
+    "test:pages": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/sdui_pages.spec.ts",
+    "test:contract": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/sdui_contract.spec.ts",
+    "test:accounts": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/accounts.spec.ts",
+    "test:mls": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/mls.spec.ts",
+    "test:listings": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/listings.spec.ts",
+    "test:valuation": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/valuation.spec.ts",
+    "test:floorplan": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/floorplan.spec.ts",
+    "test:geo": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/geo.spec.ts",
+    "test:app": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/app.spec.ts",
+    "test:refusals": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/refusals.spec.ts",
+    "test:tenancy": "node --use-openssl-ca node_modules/@playwright/test/cli.js test --max-failures=1 tests/tenancy.spec.ts",
+    "guards": "node --input-type=module -e \"import {assertNoBackdoor,assertSubtitles} from '@sentin8/e2e-engine/guards'; assertNoBackdoor('./tests'); assertSubtitles('./tests'); console.log('guards: clean');\"",
+    "install-browsers": "playwright install chromium",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sentin8/e2e-engine": "github:Sentin8/sentin8-e2e-engine#e2e-engine-v1.0.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
